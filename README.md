@@ -1,26 +1,24 @@
-# Sistema de Inventario UPH
+# MotorFlow
 
-Proyecto universitario para gestionar productos, personal y proveedores desde un panel con acceso por cuenta.
+Proyecto universitario para gestionar un taller mecanico desde la recepcion del vehiculo hasta la entrega y el cobro.
 
-**Tecnologias:** HTML, CSS, JavaScript, Supabase y Vercel.
+**Tecnologias** · Next.js, TypeScript, Supabase y Vercel.
 
 ## Modulos
 
-- **Login:** acceso por correo y contrasena con Supabase Auth. Las paginas privadas requieren una sesion y el panel permite cerrarla.
-- **Productos:** registra, consulta, busca, edita y elimina productos. Muestra las unidades disponibles y los productos con poco stock.
-- **Personal:** registra, consulta, edita y elimina empleados. Usa la identidad como clave.
-- **Proveedores:** registra, consulta, edita y elimina proveedores. Supabase genera el codigo.
+- **Recepcion** · Propietarios, vehiculos y citas.
+- **Taller** · Ordenes de trabajo, diagnosticos, mecanicos y servicios.
+- **Administracion** · Cotizaciones, inventario, facturacion, pagos, reportes y permisos.
 
 ## Uso
 
-1. Abre el [sistema publicado](https://sistema-inventario-8njy2cix1-andres-projects-f0b2c83f.vercel.app/login.html).
-2. Inicia sesion con una cuenta autorizada.
-3. Selecciona un modulo en el panel. El enlace **Volver al panel** te devuelve al menu.
-4. Al terminar, selecciona **Cerrar sesion**.
+Abre [MotorFlow](https://motorflow-sigma.vercel.app/ingresar) e inicia sesion con una cuenta autorizada. El menu muestra los modulos disponibles para tu rol.
 
-## Trabajo del equipo
+Para ejecutarlo en local, usa Node.js 20.9 o posterior. Copia `.env.example` a `.env.local` y completa las variables de Supabase.
 
-- `feat/productos`: interfaz original de Productos importada en `694b021`. Brayan-Carcamo aporto la pagina y los estilos en `419baee` y `46142c1`.
-- `feat/personal-proveedores`: Francisco Dávila aporto formularios y controlador original de ambos modulos, importados en el commit `e9e0ebd`.
-- Brayan-Carcamo tambien aporto las hojas de estilo de Inventario y Personal/Proveedores en `288d818` y `f9ec83c`.
-- `integracion/inventario-uph`: AndresFernando0 integro el acceso, el panel y los modulos, y completo las operaciones de registro, consulta, edicion y eliminacion.
+```bash
+npm ci
+npm run dev -- --port 3100
+```
+
+Abre `http://localhost:3100`. Las migraciones estan en `supabase/migrations`. Consulta la [guia de base de datos](docs/base-de-datos.md) para preparar un entorno nuevo.

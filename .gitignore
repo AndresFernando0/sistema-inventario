@@ -1,7 +1,12 @@
-.env
-.env.*
-!.env.example
-.vercel/
 node_modules/
-.DS_Store
-Thumbs.db
+.next/
+test-results/
+playwright-report/
+screenshots/
+*.tsbuildinfo
+.env*
+!.env.example
+next-env.d.ts
+
+# Respaldo local de datos y Auth
+/backups/
